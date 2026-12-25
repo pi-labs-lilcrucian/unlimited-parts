@@ -1,0 +1,14 @@
+name: Check local runner
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  runner-check:
+    runs-on: [self-hosted, Windows, x64, windows-build]
+    steps:
+      - name: Check system and architecture
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Format-List Caption, Version, BuildNumber
+          $env:PROCESSOR_ARCHITECTURE
